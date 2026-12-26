@@ -2,24 +2,31 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use App\Models\Media;
 use Illuminate\Http\Request;
-use App\Http\Resources\MediaResource;
+use App\Http\Resources\UserResource;
 
 class CollectionController extends Controller
 {
-    // Menampilkan koleksi media milik pengguna
-    public function index(User $user)
+    /**
+     * Menampilkan koleksi media milik pengguna yang sedang login.
+     */
+    public function index(Request $request)
     {
-        $media = $user->media()->get();
+        $user = $request->user();
 
-        return MediaResource::collection($media);
+        $user->load('media');
+
+        return new UserResource($user);
     }
 
-    // Menambahkan media ke koleksi pengguna
-    public function attach(Request $request, User $user)
+    /**
+     * Menambahkan media ke koleksi pengguna.
+     */
+    public function attach(Request $request)
     {
+        $user = $request->user();
+
         $validated = $request->validate([
             'media_id' => 'required|exists:media,id',
         ]);
@@ -29,7 +36,7 @@ class CollectionController extends Controller
         if ($user->media()->where('media.id', $mediaId)->exists()) {
             return response()->json([
                 'message' => 'Media sudah ada di koleksi pengguna.'
-            ], 422);
+            ], 409);
         }
 
         $user->media()->attach($mediaId);
@@ -39,9 +46,13 @@ class CollectionController extends Controller
         ], 201);
     }
 
-    // Menghapus media dari koleksi pengguna
-    public function detach(User $user, Media $media)
+    /**
+     * Menghapus media dari koleksi pengguna.
+     */
+    public function detach(Request $request, Media $media)
     {
+        $user = $request->user();
+
         if (!$user->media()->where('media.id', $media->id)->exists()) {
             return response()->json([
                 'message' => 'Media tidak ditemukan dalam koleksi pengguna.'

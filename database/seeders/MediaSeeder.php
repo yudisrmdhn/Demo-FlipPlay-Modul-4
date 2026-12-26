@@ -9,9 +9,38 @@ class MediaSeeder extends Seeder
 {
     public function run(): void
     {
-
         Media::updateOrCreate(
             ['id' => 1],
+            [
+                'title' => 'Naruto',
+                'genre' => 'Action',
+                'type' => 'Anime',
+                'year' => 2002,
+            ]
+        );
+
+        Media::updateOrCreate(
+            ['id' => 2],
+            [
+                'title' => 'Titanic',
+                'genre' => 'Romance',
+                'type' => 'Film',
+                'year' => 1997,
+            ]
+        );
+
+        Media::updateOrCreate(
+            ['id' => 3],
+            [
+                'title' => 'One Piece',
+                'genre' => 'Adventure',
+                'type' => 'Anime',
+                'year' => 1999,
+            ]
+        );
+
+        Media::updateOrCreate(
+            ['id' => 4],
             [
                 'title' => 'Interstellar',
                 'genre' => 'Sci-Fi',
@@ -21,29 +50,12 @@ class MediaSeeder extends Seeder
         );
 
         Media::updateOrCreate(
-            ['title' => 'Parasite'],
+            ['id' => 5],
             [
-                'genre' => 'Thriller',
-                'type' => 'Film',
-                'year' => 2019,
-            ]
-        );
-
-        Media::updateOrCreate(
-            ['title' => 'Solo Leveling'],
-            [
+                'title' => 'Demon Slayer',
                 'genre' => 'Action',
                 'type' => 'Anime',
-                'year' => 2024,
-            ]
-        );
-
-        Media::updateOrCreate(
-            ['title' => 'Attack on Titan'],
-            [
-                'genre' => 'Fantasy',
-                'type' => 'Anime',
-                'year' => 2013,
+                'year' => 2019,
             ]
         );
     }

@@ -15,6 +15,7 @@ class MediaResource extends JsonResource
             'type' => $this->type,
             'genre' => $this->genre,
             'year' => $this->year,
+            'thumbnail' => $this->thumbnail,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
 

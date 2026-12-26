@@ -18,6 +18,9 @@ class UpdateMediaRequest extends FormRequest
             'type' => 'sometimes|required|in:Anime,Film',
             'genre' => 'sometimes|required|string|max:100',
             'year' => 'sometimes|required|integer|min:1900|max:' . date('Y'),
+
+            // Validasi thumbnail
+            'thumbnail' => 'sometimes|nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
     }
 }
