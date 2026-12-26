@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FlipPlay</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="auth-section">
+        <div class="auth-container">
+
+            <a href="index.html" class="logo">FlipPlay</a>
+
+            <h1 style="margin-top: 25px;">Welcome Back!</h1>
+
+            <p>Login untuk melanjutkan eksplorasi anime dan film favoritmu.</p>
+
+            <div id="auth-message" role="alert" aria-live="polite"></div>
+
+            <form id="login-form" novalidate>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Masukkan email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Masukkan password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="login-button" class="btn btn-primary">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+                Belum punya akun?
+                <a href="register.html">Daftar sekarang</a>
+            </div>
+
+            <div class="auth-footer">
+                <a href="index.html">← Kembali ke Home</a>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+        const loginForm = document.getElementById("login-form");
+        const message = document.getElementById("auth-message");
+        const loginButton = document.getElementById("login-button");
+
+        function showMessage(text, type = "error") {
+            message.textContent = text;
+
+            message.className = type === "success"
+                ? "alert alert-success"
+                : "alert alert-error";
+        }
+
+        loginForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            message.textContent = "";
+            message.className = "";
+
+            // Validasi email kosong
+            if (!email) {
+                showMessage("Email wajib diisi.");
+                document.getElementById("email").focus();
+                return;
+            }
+
+            // Validasi format email
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailPattern.test(email)) {
+                showMessage("Format email tidak valid.");
+                document.getElementById("email").focus();
+                return;
+            }
+
+            // Validasi password kosong
+            if (!password) {
+                showMessage("Password wajib diisi.");
+                document.getElementById("password").focus();
+                return;
+            }
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Memproses...";
+
+            try {
+                await loginUser(email, password);
+
+                showMessage("Login berhasil. Mengalihkan halaman...", "success");
+
+                window.location.href = "index.html";
+
+            } catch (error) {
+                console.error("Login error:", error);
+
+                if (error.status === 401) {
+                    showMessage("Email atau password salah. Periksa kembali data login kamu.");
+                } else if (error.status === 422) {
+                    const errors = error.errors || error.body?.errors;
+                    const firstError = errors
+                        ? Object.values(errors).flat()[0]
+                        : null;
+
+                    showMessage(firstError || error.message || "Data login tidak valid.");
+                } else if (error.status === 403) {
+                    showMessage("Akses ditolak.");
+                } else {
+                    showMessage(error.message || "Terjadi kesalahan. Silakan coba lagi.");
+                }
+
+            } finally {
+                loginButton.disabled = false;
+                loginButton.textContent = "Login";
+            }
+        });
+    </script>
+
+</body>
+</html>

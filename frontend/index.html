@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlipPlay - Discover Your Entertainment</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="app">
+
+        <!-- NAVBAR -->
+        <header class="navbar">
+            <div class="container navbar-content">
+
+                <a href="index.html" class="logo">
+                    FlipPlay
+                </a>
+
+                <nav class="nav-menu">
+                    <a href="index.html">Home</a>
+                    <a href="#catalog">Explore</a>
+                    <a href="#collection" id="collection-link">
+                        My Collection
+                    </a>
+                    <a href="creator-studio.html"
+                       id="creator-link"
+                       style="display: none;">
+                        Creator Studio
+                    </a>
+                </nav>
+
+                <div class="nav-auth" id="nav-auth">
+                    <a href="login.html" class="btn btn-outline">
+                        Login
+                    </a>
+
+                    <a href="register.html" class="btn btn-primary">
+                        Register
+                    </a>
+                </div>
+
+                <div class="nav-user" id="nav-user" style="display: none;">
+                    <span id="user-name"></span>
+
+                    <button
+                        type="button"
+                        id="logout-button"
+                        class="btn btn-outline">
+                        Logout
+                    </button>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main>
+
+            <!-- HERO SECTION -->
+            <section class="hero">
+                <div class="container hero-content">
+                    <div>
+                        <p class="hero-label">
+                            DISCOVER YOUR ENTERTAINMENT
+                        </p>
+
+                        <h1>
+                            Find Your Next
+                            <span>Favorite Story.</span>
+                        </h1>
+
+                        <p>
+                            Explore berbagai pilihan anime dan film
+                            dalam satu platform.
+                        </p>
+
+                        <a href="#catalog" class="btn btn-primary">
+                            Explore Now
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CATALOG SECTION -->
+            <section class="catalog-section" id="catalog">
+                <div class="container">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">EXPLORE</p>
+                            <h2>Discover Media</h2>
+                        </div>
+                    </div>
+
+                    <div class="search-container">
+                        <input
+                            type="text"
+                            id="search-input"
+                            placeholder="Cari judul anime atau film..."
+                        >
+
+                        <button
+                            type="button"
+                            id="search-button"
+                            class="btn btn-primary">
+                            Search
+                        </button>
+                    </div>
+
+                    <div class="filter-container">
+                        <button
+                            type="button"
+                            class="filter-button active"
+                            data-filter="All">
+                            All
+                        </button>
+
+                        <button
+                            type="button"
+                            class="filter-button"
+                            data-filter="Anime">
+                            Anime
+                        </button>
+
+                        <button
+                            type="button"
+                            class="filter-button"
+                            data-filter="Film">
+                            Film
+                        </button>
+                    </div>
+
+                    <div id="media-container" class="media-grid">
+                        <p>Memuat katalog media...</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- COLLECTION SECTION -->
+            <section class="collection-section" id="collection">
+                <div class="container">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">YOUR LIBRARY</p>
+                            <h2>My Collection</h2>
+                        </div>
+                    </div>
+
+                    <div id="collection-container" class="media-grid">
+                        <p>Login untuk melihat koleksi kamu.</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- MEDIA DETAIL -->
+            <section
+                class="detail-section"
+                id="detail-section"
+                style="display: none;">
+
+                <div class="container" id="detail-container"></div>
+
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="container">
+                <p>
+                    &copy; 2026 FlipPlay.
+                    Discover Your Entertainment.
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/media.js"></script>
+    <script src="js/creator.js"></script>
+
+</body>
+</html>
