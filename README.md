@@ -1,66 +1,338 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# FlipPlay – Platform Streaming Media
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. Deskripsi Proyek
 
-## About Laravel
+FlipPlay merupakan aplikasi berbasis web yang dikembangkan sebagai proyek Praktikum Pemrograman Web. Aplikasi ini menyediakan platform untuk melihat dan mengelola konten media berupa film dan anime.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+FlipPlay memiliki dua jenis pengguna, yaitu **User** dan **Creator**. User dapat melihat daftar media dan mengelola koleksi pribadinya, sedangkan Creator memiliki akses untuk menambahkan, mengubah, dan menghapus konten media.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Aplikasi ini dikembangkan menggunakan Laravel sebagai backend dan HTML, CSS, serta JavaScript sebagai frontend. Komunikasi antara frontend dan backend dilakukan melalui REST API.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 2. Teknologi yang Digunakan
 
-## Learning Laravel
+### Backend
+- PHP
+- Laravel
+- MySQL
+- REST API
+- Composer
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Frontend
+- HTML
+- CSS
+- JavaScript
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Tools Pengembangan
+- Visual Studio Code
+- Laragon
+- Postman
+- Web Browser
+- Git dan GitHub
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 3. Fitur yang Diimplementasikan
 
-## Laravel Sponsors
+### A. Autentikasi Pengguna
+- Registrasi akun baru.
+- Login menggunakan email dan password.
+- Autentikasi menggunakan access token.
+- Menampilkan informasi pengguna yang sedang login.
+- Logout dari aplikasi.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### B. Katalog Media
+- Menampilkan daftar media yang tersedia.
+- Melihat detail media.
+- Menampilkan informasi judul, tipe media, genre, tahun, dan thumbnail.
+- Mengakses katalog media tanpa harus login.
 
-### Premium Partners
+### C. Koleksi Pengguna
+- Menambahkan media ke koleksi pribadi.
+- Menampilkan daftar koleksi pengguna.
+- Menghapus media dari koleksi pribadi.
+- Mengelola koleksi berdasarkan akun yang sedang login.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+### D. Creator Studio
+- Menambahkan konten media baru.
+- Mengubah informasi media.
+- Menghapus konten media.
+- Mengunggah thumbnail media.
 
-## Contributing
+### E. Hak Akses Berdasarkan Role
+- User dapat mengakses katalog media dan koleksi pribadi.
+- Creator dapat mengakses fitur pengelolaan konten melalui Creator Studio.
+- Akses fitur Creator dibatasi berdasarkan role pengguna.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 4. Struktur Folder Proyek
 
-## Code of Conduct
+```text
+demo_flipplay_modul_6/
+│
+├── app/
+│   └── Http/
+│       ├── Controllers/
+│       │   ├── CollectionController.php
+│       │   ├── Controller.php
+│       │   ├── MediaController.php
+│       │   └── AuthController.php
+│       │
+│       ├── Requests/
+│       │   ├── StoreMediaRequest.php
+│       │   └── UpdateMediaRequest.php
+│       │
+│       └── Resources/
+│           ├── MediaResource.php
+│           └── UserResource.php
+│
+├── bootstrap/
+│
+├── config/
+│
+├── database/
+│
+├── frontend/
+│   ├── css/
+│   │   └── style.css
+│   │
+│   ├── js/
+│   │   ├── api.js
+│   │   ├── auth.js
+│   │   ├── creators.js
+│   │   └── media.js
+│   │
+│   ├── creator-studio.html
+│   ├── index.html
+│   ├── login.html
+│   └── register.html
+│
+├── public/
+│
+├── resources/
+│
+├── routes/
+│   ├── api.php
+│   ├── console.php
+│   └── web.php
+│
+├── storage/
+│
+├── tests/
+│
+├── .env.example
+├── .gitignore
+├── artisan
+├── composer.json
+├── composer.lock
+├── package.json
+├── phpunit.xml
+└── README.md
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Keterangan Folder
 
-## Security Vulnerabilities
+- `app/Http/Controllers/`: Menangani proses autentikasi, pengelolaan media, dan koleksi pengguna.
+- `app/Http/Requests/`: Menangani validasi data media.
+- `app/Http/Resources/`: Mengatur format data yang dikirim melalui API.
+- `app/Models/`: Menyimpan model untuk interaksi dengan database.
+- `database/`: Menyimpan migration dan konfigurasi database.
+- `frontend/`: Menyimpan halaman tampilan aplikasi.
+- `frontend/css/`: Menyimpan file stylesheet.
+- `frontend/js/`: Menyimpan JavaScript untuk autentikasi, komunikasi API, dan pengelolaan media.
+- `routes/api.php`: Mendefinisikan endpoint REST API.
+- `storage/`: Menyimpan file aplikasi, termasuk thumbnail media.
+- `tests/`: Menyimpan file pengujian aplikasi.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 5. Persyaratan Instalasi
 
-## License
+Sebelum menjalankan proyek, pastikan perangkat sudah memiliki:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. PHP sesuai dengan persyaratan versi Laravel pada proyek.
+2. Composer.
+3. MySQL atau MariaDB.
+4. Laragon atau lingkungan server lokal sejenis.
+5. Visual Studio Code.
+6. Web Browser.
+
+## 6. Langkah Instalasi dan Konfigurasi
+
+### A. Clone Repository
+
+Buka terminal atau PowerShell, kemudian jalankan perintah:
+
+```bash
+git clone [URL_REPOSITORY]
+```
+
+Masuk ke folder proyek:
+
+```bash
+cd demo_flipplay_modul_6
+```
+
+Ganti `[URL_REPOSITORY]` dengan URL repository GitHub proyek FlipPlay.
+
+### B. Instalasi Dependency Backend
+
+Jalankan perintah berikut untuk menginstal seluruh dependency Laravel:
+
+```bash
+composer install
+```
+
+### C. Konfigurasi Environment
+
+Salin file `.env.example` menjadi `.env`.
+
+Untuk pengguna Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Kemudian buat application key:
+
+```bash
+php artisan key:generate
+```
+
+### D. Konfigurasi Database
+
+1. Jalankan Laragon.
+2. Aktifkan Apache dan MySQL.
+3. Buka phpMyAdmin.
+4. Buat database baru dengan nama `flipplay`.
+5. Buka file `.env` pada folder utama proyek.
+6. Sesuaikan konfigurasi database berikut:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=flipplay
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Sesuaikan username dan password dengan konfigurasi MySQL pada perangkat masing-masing.
+
+### E. Migrasi Database
+
+Setelah database berhasil dibuat dan konfigurasi `.env` disesuaikan, jalankan:
+
+```bash
+php artisan migrate
+```
+
+Perintah tersebut digunakan untuk membuat tabel-tabel database berdasarkan migration yang tersedia pada proyek.
+
+### F. Konfigurasi Penyimpanan File
+
+Jalankan perintah berikut:
+
+```bash
+php artisan storage:link
+```
+
+Perintah ini digunakan untuk membuat symbolic link agar file yang disimpan pada storage dapat diakses melalui folder public.
+
+### G. Menjalankan Backend
+
+Jalankan server Laravel menggunakan perintah:
+
+```bash
+php artisan serve
+```
+
+Jika berhasil, backend dapat diakses melalui alamat:
+
+```text
+http://127.0.0.1:8000
+```
+
+### H. Konfigurasi Frontend
+
+1. Buka folder `frontend` menggunakan Visual Studio Code.
+2. Buka file `frontend/js/api.js`.
+3. Pastikan alamat API mengarah ke backend Laravel:
+
+```javascript
+const API_BASE_URL = "http://127.0.0.1:8000/api";
+```
+
+4. Pastikan backend Laravel sudah berjalan.
+5. Jalankan frontend menggunakan ekstensi Live Server pada Visual Studio Code.
+6. Buka halaman `index.html` melalui browser.
+
+**Catatan:** Backend dan frontend harus berjalan bersamaan agar frontend dapat berkomunikasi dengan REST API.
+
+## 7. Cara Penggunaan Aplikasi
+
+### A. Registrasi
+1. Buka halaman Register.
+2. Masukkan data akun yang diperlukan.
+3. Kirim formulir registrasi.
+4. Setelah berhasil, lanjutkan ke halaman Login.
+
+### B. Login
+1. Buka halaman Login.
+2. Masukkan email dan password.
+3. Tekan tombol Login.
+4. Jika autentikasi berhasil, pengguna akan diarahkan ke halaman utama.
+
+### C. Melihat Katalog Media
+1. Buka halaman utama FlipPlay.
+2. Lihat daftar film dan anime yang tersedia.
+3. Pilih media untuk melihat informasi detailnya.
+
+### D. Mengelola Koleksi
+1. Login menggunakan akun pengguna.
+2. Pilih media yang ingin disimpan.
+3. Tambahkan media ke koleksi pribadi.
+4. Buka bagian koleksi untuk melihat media yang telah disimpan.
+5. Hapus media dari koleksi jika sudah tidak diperlukan.
+
+### E. Menggunakan Creator Studio
+1. Login menggunakan akun dengan role Creator.
+2. Buka halaman Creator Studio.
+3. Tambahkan konten media melalui formulir yang tersedia.
+4. Isi informasi media dan unggah thumbnail.
+5. Gunakan fitur edit untuk memperbarui informasi media.
+6. Gunakan fitur hapus untuk menghapus konten media.
+
+## 8. Endpoint API
+
+Beberapa endpoint API yang digunakan dalam aplikasi FlipPlay:
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| POST | `/api/auth/register` | Registrasi pengguna |
+| POST | `/api/auth/login` | Login pengguna |
+| GET | `/api/auth/me` | Mengambil informasi pengguna |
+| POST | `/api/auth/logout` | Logout pengguna |
+| GET | `/api/media` | Menampilkan daftar media |
+| GET | `/api/media/{media}` | Menampilkan detail media |
+| GET | `/api/my/collection` | Menampilkan koleksi pengguna |
+| POST | `/api/my/collection` | Menambahkan koleksi |
+| DELETE | `/api/my/collection/{media}` | Menghapus koleksi |
+| POST | `/api/creator/media` | Menambahkan media |
+| PUT | `/api/creator/media/{media}` | Memperbarui media |
+| DELETE | `/api/creator/media/{media}` | Menghapus media |
+
+Endpoint yang memerlukan autentikasi menggunakan access token. Endpoint Creator juga memerlukan role Creator.
+
+## 9. Dokumentasi
+
+Repository ini menyediakan dokumentasi melalui file README.md yang berisi:
+- Deskripsi singkat proyek.
+- Teknologi yang digunakan.
+- Daftar fitur yang telah diimplementasikan.
+- Struktur folder proyek.
+- Persyaratan instalasi.
+- Langkah instalasi dan konfigurasi.
+- Cara menjalankan backend dan frontend.
+- Cara penggunaan aplikasi.
+- Daftar endpoint API.
+
+---
+
+**FlipPlay – Praktikum Pemrograman Web**  
+Program Studi Informatika  
+Universitas Muhammadiyah Malang
